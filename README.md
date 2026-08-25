@@ -5,7 +5,7 @@
 ### Project Setup
 
 - [x] Create `.env` and `.env.example` (API base URL, etc.)
-- [ ] Set up folder structure (`components`, `pages`, `routes`, `hooks`, `lib`, `types`, `services`)
+- [x] Set up folder structure
 
 ### Styling and UI Libraries
 
@@ -23,12 +23,8 @@
 ### Types and API Layer
 
 - [ ] Create TypeScript types/interfaces for `Videogame` (matching backend DTOs)
-- [ ] Create API service functions (`getVideogames`, `getVideogameById`, `createVideogame`, `updateVideogame`, `deleteVideogame`)
+- [ ] Create API service functions (`getVideogames`, `createVideogame`, `updateVideogame`, `deleteVideogame`)
 - [ ] Create custom hooks with TanStack Query:
-- [ ] `useVideogames` (list)
-- [ ] `useCreateVideogame` (mutation)
-- [ ] `useUpdateVideogame` (mutation)
-- [ ] `useDeleteVideogame` (mutation)
 - [ ] Handle cache invalidation after mutations (`queryClient.invalidateQueries`)
 
 ### Forms
