@@ -4,7 +4,7 @@
 
 ### Project Setup
 
-- [ ] Create `.env` and `.env.example` (API base URL, etc.)
+- [x] Create `.env` and `.env.example` (API base URL, etc.)
 - [ ] Set up folder structure (`components`, `pages`, `routes`, `hooks`, `lib`, `types`, `services`)
 
 ### Styling and UI Libraries
