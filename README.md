@@ -16,9 +16,9 @@
 
 - [x] Install Axios
 - [x] Create Axios instance with base URL
-- [ ] Install TanStack Query
-- [ ] Set up `QueryClientProvider` at the app root
-- [ ] Configure default query options (staleTime, retry, etc.)
+- [x] Install TanStack Query
+- [x] Set up `QueryClientProvider` at the app root
+- [x] Configure default query options (staleTime, retry, etc.)
 
 ### Types and API Layer
 
