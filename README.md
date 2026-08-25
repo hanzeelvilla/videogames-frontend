@@ -10,12 +10,12 @@
 ### Styling and UI Libraries
 
 - [x] Install and configure Tailwind CSS
-- [ ] Install and configure shadcn/ui
+- [x] Install and configure shadcn/ui
 
 ### Data Fetching Setup
 
-- [ ] Install Axios
-- [ ] Create Axios instance with base URL
+- [x] Install Axios
+- [x] Create Axios instance with base URL
 - [ ] Install TanStack Query
 - [ ] Set up `QueryClientProvider` at the app root
 - [ ] Configure default query options (staleTime, retry, etc.)
