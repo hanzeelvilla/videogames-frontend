@@ -23,8 +23,7 @@
 ### Types and API Layer
 
 - [x] Create TypeScript types/interfaces for `Videogame` (matching backend DTOs)
-- [ ] Create API service functions (`getVideogames`, `createVideogame`, `updateVideogame`, `deleteVideogame`)
-- [ ] Create custom hooks with TanStack Query:
+- [x] Create API service functions (`getVideogames`, `createVideogame`, `updateVideogame`, `deleteVideogame`)
 - [ ] Handle cache invalidation after mutations (`queryClient.invalidateQueries`)
 
 ### Forms
