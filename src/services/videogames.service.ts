@@ -3,7 +3,7 @@ import type { Videogame } from "../types/videogame.interface";
 
 export const getVideogames = async () => {
   try {
-    const response = await api.get("/");
+    const response = await api.get<Videogame[]>("/");
     return response.data;
   } catch (error) {
     console.error("Error fetching videogames:", error);
@@ -11,9 +11,7 @@ export const getVideogames = async () => {
   }
 };
 
-export const createVideogame = async (
-  videogame: Omit<Videogame, "id">
-) => {
+export const createVideogame = async (videogame: Omit<Videogame, "id">) => {
   try {
     const response = await api.post("/", videogame);
     return response.data;
@@ -25,7 +23,7 @@ export const createVideogame = async (
 
 export const updateVideogame = async (
   id: string,
-  videogame: Partial<Omit<Videogame, "id">>
+  videogame: Partial<Omit<Videogame, "id">>,
 ) => {
   try {
     const response = await api.patch(`/${id}`, videogame);

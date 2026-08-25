@@ -1,6 +1,8 @@
-import { Pencil, Trash2 } from "lucide-react";
+import { Loader2, Pencil, Trash2 } from "lucide-react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { deleteVideogame } from "@/services/videogames.service";
 import type { Videogame } from "@/types/videogame.interface";
 
 const CONSOLE_BADGE_COLORS = ["bg-retro-cyan", "bg-retro-yellow", "bg-primary"];
@@ -11,6 +13,14 @@ interface GameCardProps {
 }
 
 export const GameCard = ({ game, index = 0 }: GameCardProps) => {
+  const queryClient = useQueryClient();
+  const { mutate: removeGame, isPending: isDeleting } = useMutation({
+    mutationFn: () => deleteVideogame(game.id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["videogames"] });
+    },
+  });
+
   const badgeColor = CONSOLE_BADGE_COLORS[index % CONSOLE_BADGE_COLORS.length];
   const releaseDate = new Date(game.release_date).toLocaleDateString("es", {
     day: "2-digit",
@@ -82,9 +92,15 @@ export const GameCard = ({ game, index = 0 }: GameCardProps) => {
           <Button
             variant="outline"
             size="icon"
+            disabled={isDeleting}
+            onClick={() => removeGame()}
             className="cursor-pointer rounded-none border-2 border-destructive bg-transparent text-destructive hover:bg-destructive/10 hover:text-destructive"
           >
-            <Trash2 className="size-4" strokeWidth={2} />
+            {isDeleting ? (
+              <Loader2 className="size-4 animate-spin" strokeWidth={2} />
+            ) : (
+              <Trash2 className="size-4" strokeWidth={2} />
+            )}
           </Button>
         </div>
       </CardContent>

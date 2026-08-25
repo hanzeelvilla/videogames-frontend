@@ -24,7 +24,7 @@
 
 - [x] Create TypeScript types/interfaces for `Videogame` (matching backend DTOs)
 - [x] Create API service functions (`getVideogames`, `createVideogame`, `updateVideogame`, `deleteVideogame`)
-- [ ] Handle cache invalidation after mutations (`queryClient.invalidateQueries`)
+- [x] Handle cache invalidation after mutations (`queryClient.invalidateQueries`)
 
 ### Forms
 
