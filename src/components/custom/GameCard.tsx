@@ -1,8 +1,19 @@
+import { useState } from "react";
 import { Loader2, Pencil, Trash2 } from "lucide-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { deleteVideogame } from "@/services/videogames.service";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { GameForm } from "./GameForm";
+import { deleteVideogame, updateVideogame } from "@/services/videogames.service";
+import type { VideogameFormValues } from "@/schemas/videogame.schema";
 import type { Videogame } from "@/types/videogame.interface";
 
 const CONSOLE_BADGE_COLORS = ["bg-retro-cyan", "bg-retro-yellow", "bg-primary"];
@@ -13,7 +24,9 @@ interface GameCardProps {
 }
 
 export const GameCard = ({ game, index = 0 }: GameCardProps) => {
+  const [editOpen, setEditOpen] = useState(false);
   const queryClient = useQueryClient();
+
   const { mutate: removeGame, isPending: isDeleting } = useMutation({
     mutationFn: () => deleteVideogame(game.id),
     onSuccess: () => {
@@ -21,12 +34,22 @@ export const GameCard = ({ game, index = 0 }: GameCardProps) => {
     },
   });
 
+  const { mutate: editGame, isPending: isUpdating } = useMutation({
+    mutationFn: (values: VideogameFormValues) => updateVideogame(game.id, values),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["videogames"] });
+      setEditOpen(false);
+    },
+  });
+
   const badgeColor = CONSOLE_BADGE_COLORS[index % CONSOLE_BADGE_COLORS.length];
-  const releaseDate = new Date(game.release_date).toLocaleDateString("es", {
+  const releaseDateObj = new Date(game.release_date);
+  const releaseDate = releaseDateObj.toLocaleDateString("es", {
     day: "2-digit",
     month: "short",
     year: "numeric",
   });
+  const releaseDateValue = releaseDateObj.toISOString().slice(0, 10);
 
   return (
     <Card className="rounded-none border-2 border-border bg-card ring-0">
@@ -80,13 +103,44 @@ export const GameCard = ({ game, index = 0 }: GameCardProps) => {
 
         <div className="flex justify-end gap-2">
           {/* Edit button */}
-          <Button
-            variant="outline"
-            size="icon"
-            className="cursor-pointer rounded-none border-2 border-retro-cyan bg-transparent text-retro-cyan hover:bg-retro-cyan/10 hover:text-retro-cyan"
-          >
-            <Pencil className="size-4" strokeWidth={2} />
-          </Button>
+          <Dialog open={editOpen} onOpenChange={setEditOpen}>
+            <DialogTrigger
+              render={
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="cursor-pointer rounded-none border-2 border-retro-cyan bg-transparent text-retro-cyan hover:bg-retro-cyan/10 hover:text-retro-cyan"
+                />
+              }
+            >
+              <Pencil className="size-4" strokeWidth={2} />
+            </DialogTrigger>
+
+            <DialogContent className="font-retro sm:max-w-md">
+              <DialogHeader>
+                <DialogTitle className="font-display text-sm tracking-wide">
+                  EDITAR VIDEOJUEGO
+                </DialogTitle>
+                <DialogDescription>
+                  Actualiza los datos de {game.name}.
+                </DialogDescription>
+              </DialogHeader>
+
+              <GameForm
+                defaultValues={{
+                  name: game.name,
+                  description: game.description,
+                  console: game.console,
+                  release_date: releaseDateValue,
+                  stars: game.stars,
+                }}
+                onSubmit={(values) => editGame(values)}
+                onCancel={() => setEditOpen(false)}
+                isSubmitting={isUpdating}
+                submitLabel="GUARDAR CAMBIOS"
+              />
+            </DialogContent>
+          </Dialog>
 
           {/* Delete button */}
           <Button
