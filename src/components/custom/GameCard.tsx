@@ -1,0 +1,93 @@
+import { Pencil, Trash2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import type { Videogame } from "@/types/videogame.interface";
+
+const CONSOLE_BADGE_COLORS = ["bg-retro-cyan", "bg-retro-yellow", "bg-primary"];
+
+interface GameCardProps {
+  game: Videogame;
+  index?: number;
+}
+
+export const GameCard = ({ game, index = 0 }: GameCardProps) => {
+  const badgeColor = CONSOLE_BADGE_COLORS[index % CONSOLE_BADGE_COLORS.length];
+  const releaseDate = new Date(game.release_date).toLocaleDateString("es", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+
+  return (
+    <Card className="rounded-none border-2 border-border bg-card ring-0">
+      <CardContent className="grid grid-cols-[minmax(0,2.2fr)_150px_160px_170px_120px] items-center gap-4 px-5">
+        <div className="flex min-w-0 flex-col gap-1.5">
+          <p className="font-display text-sm tracking-wide text-foreground">
+            {game.name.replaceAll("-", " ").toLocaleUpperCase()}
+          </p>
+          <p className="font-retro line-clamp-2 text-lg leading-snug text-muted-foreground">
+            {game.description}
+          </p>
+        </div>
+
+        <div>
+          <span
+            className={`inline-block px-2.5 py-1.5 font-display text-[10px] tracking-wide text-primary-foreground ${badgeColor}`}
+          >
+            {game.console.toUpperCase()}
+          </span>
+        </div>
+
+        <p className="font-retro text-lg tracking-wide text-foreground/80">
+          {releaseDate.toUpperCase()}
+        </p>
+
+        {/* Star rating */}
+        <div className="flex gap-1">
+          {Array.from({ length: 5 }, (_, i) => {
+            const filled = i < game.stars;
+            return (
+              <svg
+                key={i}
+                width="18"
+                height="18"
+                viewBox="0 0 20 20"
+                shapeRendering="crispEdges"
+                className="shrink-0"
+              >
+                <polygon
+                  points="10,1 12,7 19,7 13,11 15,18 10,14 5,18 7,11 1,7 8,7"
+                  fill={filled ? "var(--retro-yellow)" : "none"}
+                  stroke={
+                    filled ? "var(--retro-yellow)" : "var(--muted-foreground)"
+                  }
+                  strokeWidth={filled ? 1 : 1.5}
+                />
+              </svg>
+            );
+          })}
+        </div>
+
+        <div className="flex justify-end gap-2">
+          {/* Edit button */}
+          <Button
+            variant="outline"
+            size="icon"
+            className="cursor-pointer rounded-none border-2 border-retro-cyan bg-transparent text-retro-cyan hover:bg-retro-cyan/10 hover:text-retro-cyan"
+          >
+            <Pencil className="size-4" strokeWidth={2} />
+          </Button>
+
+          {/* Delete button */}
+          <Button
+            variant="outline"
+            size="icon"
+            className="cursor-pointer rounded-none border-2 border-destructive bg-transparent text-destructive hover:bg-destructive/10 hover:text-destructive"
+          >
+            <Trash2 className="size-4" strokeWidth={2} />
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
+  );
+};

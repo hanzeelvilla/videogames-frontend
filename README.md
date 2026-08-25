@@ -35,8 +35,8 @@
 
 ### UI Components — Listing
 
-- [ ]Create `VideogameCard` component
-- [ ]Create `VideogameList`/`VideogameGrid` component
+- [x] Create `VideogameCard` component
+- [x] List all videogames
 - [ ] Add loading states (skeletons)
 - [ ] Add empty state (no results)
 - [ ] Add error state (fetch failed)
