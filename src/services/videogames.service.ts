@@ -23,7 +23,7 @@ export const createVideogame = async (videogame: Omit<Videogame, "id">) => {
 
 export const updateVideogame = async (
   id: string,
-  videogame: Partial<Omit<Videogame, "id">>,
+  videogame: Omit<Videogame, "id">,
 ) => {
   try {
     const response = await api.patch(`/${id}`, videogame);

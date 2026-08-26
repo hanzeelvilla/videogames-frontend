@@ -4,7 +4,10 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { GameFormDialog } from "./GameFormDialog";
-import { deleteVideogame, updateVideogame } from "@/services/videogames.service";
+import {
+  deleteVideogame,
+  updateVideogame,
+} from "@/services/videogames.service";
 import type { VideogameFormValues } from "@/schemas/videogame.schema";
 import type { Videogame } from "@/types/videogame.interface";
 
@@ -27,7 +30,8 @@ export const GameCard = ({ game, index = 0 }: GameCardProps) => {
   });
 
   const { mutate: editGame, isPending: isUpdating } = useMutation({
-    mutationFn: (values: VideogameFormValues) => updateVideogame(game.id, values),
+    mutationFn: (values: VideogameFormValues) =>
+      updateVideogame(game.id, values),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["videogames"] });
       setEditOpen(false);
@@ -107,9 +111,9 @@ export const GameCard = ({ game, index = 0 }: GameCardProps) => {
             }
             triggerContent={<Pencil className="size-4" strokeWidth={2} />}
             title="EDITAR VIDEOJUEGO"
-            description={`Actualiza los datos de ${game.name}.`}
+            description={`Actualiza los datos de ${game.name.replaceAll("-", " ").toLocaleUpperCase()}.`}
             defaultValues={{
-              name: game.name,
+              name: game.name.replaceAll("-", " "),
               description: game.description,
               console: game.console,
               release_date: releaseDateValue,
